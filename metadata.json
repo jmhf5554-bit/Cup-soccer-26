@@ -1,0 +1,6 @@
+{
+  "name": "Futebol: Lendas da Arena",
+  "description": "Jogo arcade de futebol 7v7 em tempo real com times do Brasileirão, Premier League e Europa, física 2D, IA tática e Modo Copa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

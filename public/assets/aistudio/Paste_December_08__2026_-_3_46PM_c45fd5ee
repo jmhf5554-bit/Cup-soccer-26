@@ -1,0 +1,354 @@
+DESAFIO — FUTEBOL 2D: PROJETO COMPLETO COM UM ÚNICO PROMPT
+
+Documento único e neutro para avaliação de agentes de programação.
+Objetivo: criar do zero um jogo original de futebol 2D para navegador, bonito, divertido, completo, jogável e tecnicamente bem construído.
+Regra do desafio: você receberá somente estas instruções. Tome as decisões de implementação necessárias, realize o trabalho no projeto e entregue uma versão funcional. Não peça prompts adicionais, não devolva apenas um plano, não se limite a uma demonstração técnica.
+
+MISSÃO E VISÃO DO JOGO
+Crie um jogo original chamado FUTEBOL: LENDAS DA ARENA (nome provisório; pode ser melhorado se o conceito final for mais forte), com a identidade de um futebol arcade 2D moderno, inspirado na emoção das partidas de futebol, sem copiar marcas, times, jogadores, logotipos, códigos ou arte de jogos comerciais.
+A experiência deve parecer um jogo indie de futebol pronto para as pessoas jogarem, não uma página com bolinhas se movendo. Quero sentir controle, desafio, gols difíceis de fazer, passes úteis, marcação de verdade, jogadas bonitas e uma apresentação que desperte vontade de jogar mais uma partida.
+Visão e enquadramento: campo visto de cima em perspectiva superior estilizada (top-down, com leve sensação de profundidade nos personagens e na bola), campo horizontal com um gol de cada lado. A câmera acompanha a região da jogada suavemente. Toda a partida acontece em tempo real.
+Escopo central obrigatório: futebol 7 contra 7 — 6 atletas de linha e 1 goleiro em cada equipe —, totalmente jogável do início ao fim. Não aumente para 11 contra 11 sacrificando qualidade, inteligência artificial ou estabilidade. A experiência 7v7 deve ser deliberada, coerente e divertida, não uma simplificação sem acabamento.
+Definição de pronto
+O trabalho estará pronto apenas quando for possível: abrir o menu, escolher equipes, iniciar uma partida, controlar atletas, passar, chutar, driblar, marcar, defender, sofrer e marcar gols, jogar contra uma IA adversária funcional, completar os dois tempos, ver o placar final, reiniciar ou disputar outra partida, com arte, efeitos e áudio carregados corretamente.
+REGRAS ABSOLUTAS DO PROJETO
+Proibido fazer um jogo genérico. Não entregar figuras geométricas coloridas perseguindo uma bola, personagens sem animação, campo verde plano, menus de texto cru, uma única IA que segue a bola ou partidas sem sistema de regras.
+Proibido construir a apresentação principal com a API Canvas 2D, por exemplo CanvasRenderingContext2D, fillRect, arc, desenhos de círculos para jogadores, texturas improvisadas em canvas ou geração procedural de personagens/campo. Uma superfície HTML <canvas> utilizada internamente por um motor WebGL é aceita — não é a mesma coisa que desenvolver o jogo em Canvas 2D.
+Obrigatório utilizar assets gráficos reais, carregados como arquivos: sprites PNG/WebP de jogadores, bola, goleiros, gramado, traves, rede, público, elementos do estádio, ícones e interface. Os jogadores devem ter aparência humana estilizada e animações perceptíveis.
+Procedural mínimo. É permitido usar algoritmos para IA, física, tática, câmera, regras e partículas. Não usar geração procedural como substituto da arte principal, dos personagens, do gramado ou dos estádios. Cenários e layouts devem ser elaborados intencionalmente.
+Não depender de links externos de imagem durante a partida. Os assets aprovados devem ser salvos localmente em public/assets/ ou equivalente. O jogo tem de rodar depois de instalado sem pedir acesso a um CDN de sprites.
+Sem prometer funcionalidades que não existem. Se uma opção estiver no menu, deve funcionar. Se um sistema estiver em uma checklist, deve ser testável.
+Não usar placeholders na entrega final: nada de retângulo com “PLAYER”, círculo para bola, menus falsos, botões sem ação, TODO em mecânicas obrigatórias ou imagens quebradas.
+Não usar marcas de clubes, uniformes protegidos ou likeness de jogadores reais. Crie clubes e identidades próprios. Use somente assets originais ou licenciados corretamente, preferencialmente CC0/CC BY e com atribuição quando exigida.
+Projeto organizado em múltiplos arquivos, com componentes e sistemas separados. Não comprimir todo o jogo em um index.html gigantesco. O resultado precisa ser editável no VS Code.
+Priorize experiência funcional sobre quantidade de features. Não implemente dez modos ruins. Primeiro faça o jogo principal ser genuinamente divertido, visualmente elaborado e estável.
+TECNOLOGIA OBRIGATÓRIA
+TypeScript + Vite para o projeto web.
+PixiJS 8 com renderizador WebGL explícito para os gráficos 2D, sprites, camadas, câmera e efeitos. Configure o renderizador para não cair silenciosamente no backend Canvas 2D. WebGPU pode ser opcional somente se não comprometer a estabilidade, mas WebGL deve funcionar.
+Física e colisões 2D consistentes, com atualização por passo de tempo fixo. É permitido implementar física própria bem estruturada para bola/jogadores ou utilizar biblioteca adequada que funcione com PixiJS, se for vantajoso. Não use biblioteca 3D para fingir um jogo 2D.
+Áudio com biblioteca leve ou Web Audio API para reprodução de arquivos reais de som.
+Interface dos menus em HTML/CSS moderno ou componentes renderizados com PixiJS; a HUD deve ter identidade visual consistente.
+Adoção de requestAnimationFrame por meio do loop do motor e desacoplamento correto entre atualização da simulação e renderização.
+Projeto executável com npm install e npm run dev, e versão de produção com npm run build / npm run preview.
+Sem chaves de API, contas pagas, serviços remotos obrigatórios ou backend para o modo jogador contra CPU.
+Critério de segurança técnica: não dependa de versões especulativas de bibliotecas. Consulte a documentação instalada/efetiva, use APIs compatíveis e valide o build.
+DIREÇÃO ARTÍSTICA — IDENTIDADE PRÓPRIA
+Estética obrigatória: futebol 2D de estilo cartoon esportivo premium, com personagens bem desenhados, silhuetas claras, proporções consistentes, grama rica em textura, cores vivas moderadas e acabamento de jogo indie. Não misture pixel art grosseira com desenhos vetoriais lisos ou fotografias realistas aleatórias.
+Atletas
+Corpos estilizados, cabeças, troncos, braços e pernas legíveis na perspectiva superior.
+Cores de uniforme claras, detalhes próprios de cada equipe, goleiro com uniforme distinto.
+Animações reconhecíveis de: parado, corrida, arrancada, condução de bola, passe, chute, carrinho, defesa do goleiro, comemoração. Direções de movimento coerentes; use spritesheets, flip horizontal quando apropriado e interpolação sem fazer atletas escorregarem sobre a grama.
+A bola não fica colada à cabeça ou ao centro do corpo: ela acompanha os pés conforme a condução e se desloca livremente nos passes/chutes.
+Sombras discretas sob jogadores e bola, bem ancoradas, nunca quadrados sólidos.
+Campo e estádio
+Gramado com textura importada como arte; faixas suaves de corte da grama, linhas regulamentares adaptadas ao 7v7, área do goleiro, círculo central, marcas de pênalti, laterais e escanteios.
+Metas e redes claramente visíveis; área de gol com animação ou deformação visual sutil da rede quando a bola entra.
+Arquibancadas ilustradas, painéis decorativos com marcas fictícias, bandeiras e torcida. Movimentos da torcida podem ser discretos, com animação em loop; não gerá-la inteira via formas procedurais.
+Pelo menos um estádio completo com acabamento elevado, e uma variação visual noturna com iluminação diferenciada caso a versão inicial já esteja estável. Não criar três arenas vazias para contabilizar quantidade.
+Paleta e composição que permitam distinguir claramente bola, jogadores e adversários mesmo em uma câmera mais afastada.
+Efeitos obrigatórios com bom gosto
+Pequenos tufos de grama/poeira nos arranques e carrinhos.
+Rastro curto da bola em chutes fortes e sensação de altura em bolas levantadas.
+Flash/partícula de contato em chute potente, sem esconder a bola.
+Animação especial de gol: câmera, placar, torcida, rede, comemoração e partículas/confete discretos.
+Transições suaves de menus, seleção e mudança de tempo.
+Indicador profissional de atleta selecionado e marcação visual de quem tem a posse.
+Nada de excesso de bloom, neon ou partículas que prejudiquem a leitura da jogada.
+Política de assets
+Pesquise e obtenha packs adequados que possam ser incorporados legalmente, ou crie sprites/arte originais usando as ferramentas de produção que estiverem disponíveis.
+Escolha uma única linguagem visual e adapte os assets para que pareçam do mesmo jogo.
+Registre cada pack/arquivo de terceiros, autor, URL de origem e licença em ASSET_CREDITS.md.
+Inclua todos os arquivos efetivamente utilizados no repositório/projeto e valide cada caminho de carregamento.
+Não utilizar emoji, fontes de sistema ou desenhos de CSS como substituto dos sprites principais.
+Se não houver ferramenta de geração de imagens, use somente arte livre adequada e produza uma combinação visual consistente, em vez de substituir jogadores por círculos.
+CLUBES, UNIFORMES E IDENTIDADE
+Criar 8 clubes fictícios selecionáveis, cada um com nome, escudo original, cores distintas, características táticas, escalação 7v7 e goleiro diferenciado. Proposta de clubes (pode refinar os nomes preservando o número e a identidade):
+Clube Cores-base Personalidade de jogo
+Falcões do Litoral Azul-marinho e laranja Velocidade nos flancos
+Titãs Rubros Vermelho e preto Marcação física
+Estrelas do Norte Branco e turquesa Passes curtos e posse
+Trovões FC Roxo e dourado Chutes de média distância
+Lobos da Serra Verde e grafite Contra-ataques
+Atlético Solar Amarelo e azul-escuro Ataque equilibrado
+Marés Unidas Azul-ciano e azul-petróleo Defesa organizada
+Fênix Dourada Âmbar e vinho Equipe técnica
+Cada atleta terá um papel, número e nome ficcional curto, com atributos próprios de 0 a 100: velocidade, aceleração, fôlego, passe, finalização, desarme; goleiros têm reflexos, posicionamento e reposição. Os atributos devem modificar de verdade o gameplay, dentro de limites balanceados. Evitar elenco de clones idênticos em tudo.
+Formações disponíveis: 2-3-1 e 3-2-1 (além do goleiro), com posições iniciais e comportamento tático diferentes. A seleção de equipes deve mostrar um resumo visual de estilo e atributos, sem prometer estatísticas que não são usadas na simulação.
+MENU E FLUXO COMPLETO
+Implementar todas as telas e transições essenciais:
+Tela de abertura com logo original, arte esportiva, animação sutil e botões funcionais.
+Jogo Rápido: escolher sua equipe, adversário, estádio/iluminação se disponível, formação, dificuldade e tempo de partida.
+Modo Copa: torneio eliminatório de 8 equipes fictícias, com chaveamento salvo, resultados de outras partidas simulados de maneira coerente e final disputada em campo; tela de campeão ao vencer.
+Treino: entrada direta em campo para aprender movimento, passe, chute, troca de jogador e desarme; pode usar uma equipe adversária reduzida ou alvos estáticos artísticos, desde que seja jogável e sirva ao aprendizado.
+Configurações: volumes, qualidade gráfica, tela cheia (quando permitida), ativar/desativar tremor de câmera, ajuda dos controles e dificuldade padrão.
+Pausa: continuar, reiniciar, configurações e voltar ao menu com confirmação.
+Resultado: vencedor/empate, gols, estatísticas reais da partida, destaques, revanche e retorno ao menu.
+Persistir configurações e progresso da Copa em armazenamento local com tratamento de erros. Permitir zerar o torneio sem apagar tudo.
+CONTROLE: PRECISÃO E RESPOSTA IMEDIATA
+O jogador humano controla um atleta por vez, enquanto os demais cumprem funções táticas. O controle deve ser responsivo, sem atraso perceptível.
+Layout padrão para teclado
+Tecla Ação
+W A S D Mover atleta selecionado em oito direções
+Shift Correr / arrancar (consome fôlego)
+J Passe rasteiro direcionado / reposição curta
+K Chute com potência variável ao segurar e soltar
+U Passe em profundidade, à frente de um companheiro
+I Passe alto / lançamento, respeitando física da bola
+L Desarme em pé, ou carrinho quando acionado com corrida e espaço apropriado
+Q Alternar atleta selecionado para o companheiro mais relevante para a jogada
+Esc Pausar / retomar pelo menu
+Mostrar tutorial de controles na primeira partida e no menu de ajuda.
+Usar buffer pequeno para ações e respeitar tempo de recuperação, impedindo spam de carrinho/chute.
+Direcionamento de chute e passe baseado na orientação de movimento/última direção válida, com uma pequena assistência configurada para tornar jogável no teclado.
+Indicador claro da força do chute e feedback visual ao carregar/soltar.
+Quando o time perde a bola, Q escolhe um jogador defensivamente útil; quando tem a bola, seleciona quem a carrega, salvo troca manual coerente.
+Evitar seleção que salte arbitrariamente entre atletas e conflitos de input.
+Controle por gamepad é desejável após o teclado funcionar perfeitamente; se implementado, faça mapeamento completo, não apenas analógico de movimento.
+BOLA, FÍSICA E INTERAÇÕES
+Este é um jogo de futebol; a bola é o centro da experiência. Implemente um modelo bem ajustado e testável de física 2D com impressão de altura para passes elevados:
+Bola com posição, velocidade, desaceleração por atrito, pequena rotação visual, colisão com atletas e traves, e trajetória inteligível.
+Bolas lançadas terão z/altura virtual para ajustar sombra, trajetória e colisões, sem transformar o jogo em 3D.
+Passe rasteiro para alvo plausível, que percorre espaço e pode ser interceptado.
+Passe em profundidade para o espaço livre considerando velocidade de um atacante.
+Lançamento alto com arco, queda e eventual quique.
+Chute carregado: distância, direção, dispersão e potência influenciadas por atributos, orientação, movimento e tempo de carga.
+Goleiros reagem em tempo para defender; defesas têm animações e podem rebater para escanteio ou para o campo.
+A posse exige proximidade adequada dos pés/bola e condições coerentes; não teletransportar a bola para jogadores distantes.
+Disputa e interceptação calculadas por posição, ângulo, velocidade e atributos; proibir que dois atletas controlem simultaneamente a bola.
+Jogadores não devem atravessar uns aos outros, redes, traves ou obstáculos; usar colisão/evitação suave evitando travamentos.
+Bola não pode atravessar a baliza pelo lado externo nem atravessar a linha lateral sem gerar interrupção.
+O limite do mundo é definido pela geometria do campo, não pela borda da tela/câmera.
+Simulação consistente em diferentes taxas de FPS; use deltaTime correto ou atualização fixa com interpolação.
+A bola precisa ter comportamento suficientemente natural para permitir construir jogadas; não basta aplicar impulso em direção ao gol.
+COMBATE ESPORTIVO: DRIBLE, MARCAÇÃO E HABILIDADE
+Implementar uma camada arcade de habilidade sem poderes mágicos:
+Condução: atleta com bola move-se ligeiramente diferente de quando está sem ela; a bola aparece próxima aos pés, com pequenos toques e orientação correta.
+Arrancada: corrida forte gasta fôlego e causa pequena vulnerabilidade de controle.
+Drible direcional: mudanças rápidas de direção e desacelerações podem vencer defensores, dependendo de espaço e timing.
+Desarme em pé: tentativa curta com alcance restrito e cooldown, podendo recuperar ou desviar a bola.
+Carrinho: movimento mais arriscado e comprometido, útil contra passes ou atacantes; erro gera recuperação lenta e pode gerar falta.
+Finalização de precisão: janela curta de bom timing ao soltar o chute (com indicação visual discreta), premiando execução técnica sem garantir gol.
+Contato com o corpo: disputar espaços e proteger a bola. Sem agarrões irreais nem movimentações absurdas.
+Fôlego: valor simples por atleta; regeneração fora da corrida, penalidade visível em sprint sustentado e limite que evita inutilizar personagens.
+Sem habilidades sobrenaturais e sem itens de RPG. O espetáculo vem das animações, da câmera e do futebol.
+INTELIGÊNCIA ARTIFICIAL ADVERSÁRIA E ALIADA
+Não criar IA em que todos perseguem a bola ao mesmo tempo. A inteligência artificial deve simular o comportamento de uma equipe de futebol 7v7.
+Atacando
+Portador da bola decide entre conduzir, passar, inverter o jogo e chutar de acordo com distância do gol, bloqueios, companheiros livres, atributos e risco.
+Companheiros criam linhas de passe, ocupam espaços, fazem desmarques e atacam áreas livres.
+Atacantes tentam finalizar, defensores evitam abandonar a retaguarda, meio-campistas conectam setores.
+Goleiro reposiciona e repõe a bola após defesa ou tiro de meta.
+Defendendo
+Um jogador pressiona a bola, um oferece cobertura, demais protegem zonas e ameaças.
+Linha defensiva retorna quando perde a posse; não ficar parada no ataque.
+Marcação prioriza interceptar passes e fechar ângulo de chute, não correr em linha reta até a bola.
+Troca de jogadores da IA deve respeitar papéis, distância e tempo de reação.
+Goleiro acompanha a trajetória prevista da bola, ajusta posição dentro da área e só sai do gol quando faz sentido.
+Dificuldades
+Fácil: reação mais lenta, maior margem de erro e pressão menos organizada.
+Normal: reação e tomada de decisão equilibradas, jogadas variadas e espaço para erro humano.
+Difícil: melhor antecipação, posicionamento e decisões, sem roubar velocidade, teletransportar a bola, ler inputs futuros nem aumentar atributos secretamente.
+Estrutura sugerida
+Máquina de estados ou behavior trees para jogadores (mark, press, cover, support, run_into_space, shoot, intercept, recover, goalkeeper_*).
+Gerenciador tático por equipe, com responsabilidade de posição, escolha de pressionador e área prioritária.
+Avaliação de passes usando linha livre, risco de interceptação, distância e posicionamento de recebedor.
+Evitação de aglomeração com separação entre agentes.
+Tempo de decisão e memórias curtas para eliminar movimentos tremidos, indecisão a cada frame e ciclos de troca infinita.
+REGRAS DO FUTEBOL 7V7 DESTA VERSÃO
+Este é um futebol 7v7 arcade de regras próprias, claramente explicado no jogo. Para manter coerência e jogabilidade, padronize:
+Dois tempos, intervalo breve e troca de lados no segundo tempo.
+Opções de duração real de 2, 3 ou 5 minutos por tempo (relógio de partida acelerado para representar uma partida completa).
+Placar, tempo regulamentar, começo e recomeço pelo meio de campo.
+Laterais: bola saiu pela lateral → reposição pelo time contrário ao último toque, em posição correta.
+Escanteio: bola saiu pela linha de fundo tocada por defensor e não entrou no gol → cobrança de escanteio.
+Tiro de meta: bola saiu pela linha de fundo tocada por atacante → reposição pelo goleiro.
+Gol apenas quando a bola atravessa completamente a linha correta entre as traves, em condição válida.
+Faltas simples por carrinhos violentos/tardios e contato ilegal, com pausa curta e cobrança de falta no local, sem transformar o jogo em simulador de arbitragem complexo.
+Pênalti por falta defensiva dentro da área, com posicionamento apropriado e cobrança manual.
+Sem impedimento, adotado deliberadamente para o formato arcade 7v7 e comunicado nas instruções.
+Em Jogo Rápido, empate pode ser resultado final; na Copa, empate após o tempo regulamentar deve ir para disputa de pênaltis jogável, com resultado válido para o torneio.
+Na Copa, o estado do torneio e dos vencedores deve ser coerente mesmo após fechar e reabrir o navegador.
+Estados de partida claros: abertura, saída de bola, jogo ativo, bola fora, preparação da cobrança, falta, pênalti, gol, animação de gol, intervalo, fim de jogo, disputa de pênaltis e resultado. Não manter a física jogando enquanto o jogo está parado.
+CÂMERA, HUD E NARRATIVA VISUAL
+Câmera
+Acompanha a bola ou ponto focal da jogada com amortecimento suave.
+Mantém o gol e os alvos próximos visíveis na preparação de finalizações e cobranças quando possível.
+Limita o deslocamento ao campo e evita mostrar áreas vazias fora do mundo.
+Zoom equilibrado em 16:9, permitindo ler posicionamento dos atletas.
+Reenquadra de forma controlada em gol, falta e início de tempo; sem cortes bruscos constantes.
+Tremor de câmera extremamente moderado e desativável, apenas em momentos especiais.
+HUD
+Placar com escudos, nomes curtos e relógio.
+Nome, número, posição e barra de fôlego do atleta selecionado.
+Medidor de potência de chute ou lançamento enquanto a tecla estiver pressionada.
+Indicadores acima dos atletas com boa hierarquia, sem poluição.
+Minimapa do campo, jogadores e bola, coerente com as coordenadas reais.
+Feedback visual de faltas, impedimentos inexistentes (não mostrar!), gols, escanteios e defesas.
+Tela de intervalo e resultado com pelo menos: posse de bola estimada por tempo controlado, chutes, chutes no alvo, gols, faltas e defesas do goleiro. Contadores devem ser derivados de eventos reais.
+MODOS DE JOGO E REJOGABILIDADE
+Obrigatórios
+Jogo Rápido: partida completa humano vs CPU, com escolha de clubes e configurações.
+Copa de 8 clubes: tabela eliminatória com quartas, semifinais e final, progressão entre confrontos, resultados simulados para outros clubes, chaveamento visível e campeão.
+Treino: campo com instruções práticas de movimento, passe e chute, sem telas falsas.
+Extras somente após tudo funcionar
+Dois jogadores locais no mesmo teclado ou em gamepads, se houver um esquema de controles realmente utilizável.
+Modo de desafios de precisão/finalização.
+Replays curtos de gols com buffer de estados, desde que não causem bugs nas regras.
+Variações de estádio e condições de clima cosméticas, desde que não substituam mecânicas fundamentais.
+Extras não substituem qualquer requisito obrigatório.
+ÁUDIO E SENSAÇÃO DE PARTIDA
+Todos os sons devem ser arquivos de áudio reais incluídos localmente, com licença de uso adequada, ou ser gerados por ferramentas de áudio disponíveis com direitos apropriados.
+Inclua: som de chute, passe, bola na trave, apito inicial/final, torcida ambiente, reação a gol, defesa do goleiro, clique de menu e música original/licenciada para o menu. O volume de música, efeitos e torcida deve ser ajustável separadamente.
+Evite áudios de partidas reais, narrações extraídas da televisão, músicas comerciais e conteúdo com direitos autorais não autorizados. Faça mixagem equilibrada e não toque um efeito de multidão no volume máximo durante toda a partida.
+ARQUITETURA DE CÓDIGO E ORGANIZAÇÃO
+Sugestão de estrutura — adapte apenas se houver justificativa técnica, mantendo separação equivalente:
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+futebol-lendas-da-arena/
+├─ public/
+│  └─ assets/
+│     ├─ players/          # spritesheets, uniformes, animações
+│     ├─ pitch/            # campo, marcações, redes, estádio
+│     ├─ ui/               # escudos, menus, ícones, HUD
+│     ├─ effects/          # efeitos e partículas em sprites
+│     └─ audio/            # efeitos e músicas licenciadas
+├─ src/
+│  ├─ main.ts
+│  ├─ core/               # Game, scene manager, loop, assets
+│  ├─ scenes/             # Menu, Selection, Match, Training, Cup, Result
+│  ├─ entities/           # Player, Ball, Goalkeeper, Team
+│  ├─ systems/            # Physics, Collision, Controls, Camera, Audio
+│  ├─ ai/                 # decisões individuais, tática, goleiro
+│  ├─ rules/              # MatchState, Referee, SetPieces, Penalties
+│  ├─ data/               # times, elencos, formações, atributos
+│  ├─ render/             # sprites, animações, luzes, efeitos, minimapa
+│  ├─ ui/                 # HUD, Menus, overlays
+│  ├─ persistence/        # preferências e torneios
+│  └─ tests/              # testes automatizados de lógicas críticas
+├─ index.html
+├─ package.json
+├─ tsconfig.json
+├─ vite.config.ts
+├─ README.md
+├─ ASSET_CREDITS.md
+└─ ENTREGA.md
+Requisitos de engenharia:
+Sem dependência circular descontrolada, funções monolíticas ou estados globais espalhados.
+Simulação e renderização separadas, de modo que testes de física/regras não precisem da tela.
+Objetos com estados/tipos claros; eventos de jogo (GOAL, FOUL, OUT_OF_BOUNDS, SAVE, SHOT, HALF_TIME) tratados uma única vez.
+Colisões e regras independentes de FPS e resolução da janela.
+Sistemas de animação com transições consistentes e gerenciamento correto de sprites e texturas.
+Reutilização/pool de efeitos visuais para evitar alocação excessiva.
+Tratamento de falhas no carregamento de assets, com tela de erro legível e registro no console, nunca erro silencioso.
+Dados das equipes em arquivos externos legíveis e editáveis.
+Comentários pertinentes nas partes complexas, sem excesso de código morto.
+
+POLIMENTO E DESEMPENHO
+O jogo deve se manter responsivo em computadores medianos e navegadores modernos:
+Objetivo de 60 FPS em 1366×768 em hardware desktop razoável, sem garantir uma taxa universal de FPS.
+Câmera e renderização adaptáveis ao tamanho da janela, priorizando 16:9 sem quebrar HUD nem a área jogável.
+Uso de sprite atlases, texturas com tamanhos controlados, descarte correto de recursos e redução de draw calls quando pertinente.
+Sem carregamento a cada quadro, sem laços quadráticos desnecessários e sem recriar elementos da HUD continuamente.
+Jogadores em posições previsíveis, sem tremores, acelerações abruptas, atravessamentos ou congelamentos.
+Menus utilizáveis com mouse e teclado; texto legível, contrastes adequados e opção de reduzir tremor de câmera.
+Pausar deve realmente pausar relógio, física, IA e ações, preservando estado.
+O jogo não pode acelerar com monitor de 144 Hz, nem mudar a física quando a aba retorna do segundo plano.
+IMPLEMENTAÇÃO OBRIGATÓRIA: ORDEM DE EXECUÇÃO
+Você deve fazer o desenvolvimento em fases dentro desta mesma tarefa, sem pedir novas instruções ao usuário:
+Fase A — Fundação técnica: estrutura Vite/TypeScript/PixiJS WebGL; carregamento de assets; cenas; campo correto; câmera; configurações.
+Fase B — Núcleo jogável: jogador controlável, bola física, 7v7, posse, passes, chutes, goleiros, gols, regras de saída, troca de jogador, placar e tempo.
+Fase C — IA e futebol: formações, coberturas, posicionamento, pressão, decisões de ataque, três dificuldades, reposições e faltas, pênaltis, intervalo e final.
+Fase D — Conteúdo e apresentação: 8 clubes, arte consistente, animações, estádios/campo, HUD, menus, áudio, efeitos, modo Copa e treino.
+Fase E — Testes e polimento: corrigir bugs, validar partidas completas, verificar resultados, conferir caminhos dos assets e build de produção.
+Importante: não interromper na Fase A ou B e declarar conclusão. O objetivo é a entrega do jogo completo, não um esqueleto extensível.
+TESTES DE ACEITAÇÃO OBRIGATÓRIOS
+Antes de finalizar, execute ou valide estes cenários. Testes automatizados são preferíveis para lógica central; inclua também testes manuais em navegador quando a infraestrutura permitir.
+Partida e controles
+[ ] O jogo abre sem tela preta, erros críticos ou assets faltantes.
+[ ] O menu e a seleção de times funcionam e todas as 8 equipes são selecionáveis.
+[ ] A partida começa com 7 jogadores em cada lado, incluindo goleiros.
+[ ] O atleta selecionado se move nas oito direções; animações acompanham a ação.
+[ ] Passe rasteiro, passe em profundidade, lançamento e chute têm comportamentos distintos.
+[ ] Alterar força/direção do chute muda sua trajetória.
+[ ] Troca de jogador, corrida, fôlego e desarmes funcionam.
+[ ] A IA ataca e defende de modo inteligível, sem todo o time perseguir a bola.
+[ ] É possível marcar um gol de jogada normal e sofrer um gol da CPU.
+[ ] Goleiros conseguem defender chutes e não atravessam traves.
+[ ] Uma partida chega ao intervalo, troca lados, termina e exibe estatísticas reais.
+Regras e modos
+[ ] Bola cruzando lateral aciona reposição correta.
+[ ] Escanteio e tiro de meta não são confundidos.
+[ ] Chutes que erram o gol não viram gol por proximidade da trave.
+[ ] Faltas, cobrança e pênalti são jogáveis e não travam a partida.
+[ ] Copa salva progresso e permite chegar à final.
+[ ] Empate eliminatório é resolvido com pênaltis jogáveis.
+[ ] Tela de pausa, configurações, revanche e retorno ao menu funcionam.
+[ ] As três dificuldades apresentam comportamentos perceptivelmente distintos.
+Visual, técnico e qualidade
+[ ] Sprites reais e animações são visíveis; não há círculos/retângulos substituindo jogadores.
+[ ] Campo, redes, estádio, uniformes e HUD têm arte coerente.
+[ ] Bola, atletas, efeitos, sombras e indicador de seleção são legíveis.
+[ ] Sons essenciais funcionam e o menu permite controlar volumes.
+[ ] Não há Canvas 2D como mecanismo de desenho do gameplay; o renderizador ativo é WebGL.
+[ ] npm run build termina sem erro; recursos funcionam no npm run preview.
+[ ] Rodar a 30 ou 144 FPS não altera a velocidade da simulação.
+[ ] ASSET_CREDITS.md, README.md e ENTREGA.md existem e estão corretos.
+[ ] Não há dependências obrigatórias de servidores, links temporários ou assets hospedados externamente.
+Se algum requisito falhar, tente corrigir antes de declarar a entrega. No relatório final, diferencie claramente: implementado e testado / implementado mas não testado / incompleto.
+QUALIDADE DA EXPERIÊNCIA: O QUE MAIS IMPORTA
+Não basta marcar checklists. As principais qualidades do resultado, em ordem, são:
+Futebol divertido: o jogador entende o que fazer, controla a bola, consegue construir ataques, enfrenta uma defesa e vive o momento do gol.
+IA convincente: jogadores ocupam espaços, marcam, passam e tomam decisões coerentes.
+Identidade gráfica consistente: sprites animados, estádio, gramado, menus, escudos, efeitos e legibilidade.
+Partida e competição completas: começar, jogar, terminar, rejogar e progredir na Copa.
+Qualidade técnica: estabilidade, performance, arquitetura e respeito à restrição de Canvas 2D e arte procedural.
+Não use um vídeo pré-renderizado ou captura falsa de gameplay para simular qualidade. Tudo precisa acontecer no jogo real.
+ENTREGA FINAL EXIGIDA
+Ao concluir, entregue o projeto inteiro, com todos os arquivos e assets, executável localmente, mais:
+README.md: requisitos, instalação, comandos de execução, controles, regras e modos.
+ASSET_CREDITS.md: origem e licença de cada recurso de terceiro efetivamente usado.
+ENTREGA.md: arquitetura resumida, funcionalidades prontas, testes realizados, resultados dos comandos, limitações reais e pontos passíveis de evolução.
+Estrutura de pastas consistente e package.json funcional.
+Um procedimento de execução e teste suficientemente simples para outra pessoa abrir no VS Code e jogar.
+Formato do relato final: breve resumo do jogo; como iniciar; comandos; o que realmente funciona; testes executados; limitações. Não troque a entrega do código por uma descrição de como o jogo poderia ser feito.
+INSTRUÇÃO FINAL — AUTONOMIA E PADRÃO DE ENTREGA
+Você está atuando como uma equipe de desenvolvimento indie completa: programação, game design, arte, animação, efeitos, interface, física, IA de adversários, áudio, QA e otimização. Tome decisões técnicas concretas e execute a construção do projeto.
+Não me responda com um tutorial, um planejamento ou uma lista de sugestões. Implemente o jogo. A qualidade será medida por aquilo que realmente funciona, pela clareza e profundidade do gameplay, pela consistência visual e pelo acabamento da partida. Se precisar escolher entre mais recursos superficiais e melhorar o que já foi implementado, melhore o jogo.
+O mesmo documento será enviado sem modificações a dois agentes diferentes. Portanto, não assuma ferramentas exclusivas, marcas de modelo ou privilégios especiais. Use as capacidades de código e de arquivos disponíveis no seu ambiente e seja transparente quanto ao que de fato conseguiu construir.
+COMECE AGORA.
+ANEXO — RUBRICA PARA O CRIADOR DO DESAFIO (NÃO É UMA MECÂNICA DO JOGO)
+A entrega será comparada por uma avaliação prática de partidas completas, preferencialmente em condições idênticas: mesmo computador, navegador, resolução, tempo de partida, dificuldade e clubes equivalentes.
+Critério Peso O que observar
+Gameplay e controles 30 Precisão, física, passe, chute, marcação, diversão
+Inteligência artificial 20 Ataque, defesa, tática, goleiro, dificuldade
+Arte, animações e efeitos 20 Assets reais, unidade visual, legibilidade, impacto dos gols
+Conteúdo e acabamento 20 Menus, modos, torneio, regras, áudio, completude
+Estabilidade e engenharia 10 Bugs, FPS, build, arquitetura, carregamento, ausência de Canvas 2D
+Total 100 Pontuar apenas o que funciona de verdade
+Regras de comparação: não corrigir manualmente uma IA e deixar a outra sem correção; não fornecer assets extras a apenas uma; registrar quais testes foram efetivamente executados; comparar primeira entrega de cada agente com o mesmo orçamento de tempo, acesso a ferramentas e recursos; diferenciar recursos prometidos de recursos jogáveis.
